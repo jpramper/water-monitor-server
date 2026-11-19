@@ -1,0 +1,15 @@
+# compiled python files cache
+__pycache__/
+
+# unit tests cache
+.pytest_cache
+
+# unit test coverage files
+.coverage
+
+# python virtual environment
+.venv
+
+
+# ruff
+.ruff_cache
