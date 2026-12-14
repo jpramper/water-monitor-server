@@ -12,7 +12,7 @@ from config import load_devices, settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    load_devices()
+    load_devices(settings.DEVICE_NAMES_FILE)
     yield
 
 

@@ -6,6 +6,9 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# Device file separator
+DEVICE_SEPARATOR = "|"
+
 
 @dataclass
 class Device:
@@ -16,6 +19,7 @@ class Device:
 class Settings(BaseSettings):
     devices: list[Device] = field(default_factory=list)
     SLEEP_DURATION: int = 30
+    DEVICE_NAMES_FILE: str = ".devices"
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -24,21 +28,21 @@ class Settings(BaseSettings):
     )
 
 
-def load_devices() -> None:
+def load_devices(devices_file_location: str) -> None:
     """ Load devices from the .devices file.
     """
-    devices_file = Path(".devices")
+    devices_file = Path(devices_file_location)
     if not devices_file.exists():
         return
     
     with devices_file.open("r") as f:
         settings.devices = [
             Device(
-                ip=line.split("|")[0].strip(),
-                name=line.split("|")[1].strip(),
+                ip=line.split(DEVICE_SEPARATOR)[0].strip(),
+                name=line.split(DEVICE_SEPARATOR)[1].strip(),
             )
             for line in f
-            if line.strip()
+            if DEVICE_SEPARATOR in line and line.strip()
         ]
 
 
