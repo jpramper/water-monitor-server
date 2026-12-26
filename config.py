@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     devices: list[Device] = field(default_factory=list)
     SLEEP_DURATION: int = 30
     DEVICE_NAMES_FILE: str = ".devices"
+    DB_FILE: str = "telemetry.db"
 
     model_config = SettingsConfigDict(
         env_file=".env",

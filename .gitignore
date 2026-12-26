@@ -16,3 +16,6 @@ __pycache__/
 # project .env config files
 .env
 .devices
+
+# default database filename
+telemetry.db
